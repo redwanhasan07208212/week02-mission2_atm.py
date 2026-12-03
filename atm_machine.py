@@ -1,46 +1,45 @@
-initial_amount = 25000 
+"""
+এটি একটি সাধারণ ATM প্রোগ্রাম, যেখানে ব্যবহারকারী তার অ্যাকাউন্ট থেকে টাকা তুলতে পারে।
+"""
+initial_amount = 25000
 user_pin = 1234
+attempts = 0
+authenticated = False
 
-while True:
-    print("Welcome to the ATM Machine")
-    print("1. Check Balance")
-    print("2. Withdraw Money")
-    print("3. Deposit Money")
-    print("4. Exit")
-
-    choice = input("Please select an option (1-4): ")
-
-    if choice == '1':
-        pin = int(input("Enter your PIN: "))
-        if pin == user_pin:
-            print(f"Your current balance is: ${initial_amount}")
-        else:
-            print("Incorrect PIN. Please try again.")
-
-    elif choice == '2':
-        pin = int(input("Enter your PIN: "))
-        if pin == user_pin:
-            amount = float(input("Enter the amount to withdraw: "))
-            if amount <= initial_amount:
-                initial_amount -= amount
-                print(f"You have withdrawn ${amount}. Your new balance is: ${initial_amount}")
+while attempts < 3:
+    pin = int(input("আপনার PIN দিন: "))
+    if pin == user_pin:
+        print("ATM-এ স্বাগতম!")
+        authenticated = True
+        while True:
+            amount = int(input("কত টাকা তুলবেন? (বাতিল করতে 0 দিন): "))
+            if amount == 0:
+                print("লেনদেন বাতিল করা হয়েছে।")
+                break
+            elif amount < 0:
+                print("সঠিক পরিমাণ দিন।")
+            elif amount > 20000:
+                print("একবারে সর্বোচ্চ ৳20,000 তোলা যাবে।")
+            elif amount > initial_amount:
+                print("আপনার ব্যালান্স যথেষ্ট নয়।")
+            elif amount % 500 != 0:
+                print("৳500-এর গুণিতক দিন।")
             else:
-                print("Insufficient funds.")
-        else:
-            print("Incorrect PIN. Please try again.")
+                num_1000_notes = amount // 1000
+                num_500_notes = (amount % 1000) // 500
+                initial_amount -= amount
+                print(f"লেনদেন সফল হয়েছে! আপনি ৳{amount} তুলেছেন।")
+                print(f"নোট: ৳1000 × {num_1000_notes}টা, ৳500 × {num_500_notes}টা।")
+                print(f"বাকি ব্যালান্স: ৳{initial_amount}।")
 
-    elif choice == '3':
-        pin = int(input("Enter your PIN: "))
-        if pin == user_pin:
-            amount = float(input("Enter the amount to deposit: "))
-            initial_amount += amount
-            print(f"You have deposited ${amount}. Your new balance is: ${initial_amount}")
-        else:
-            print("Incorrect PIN. Please try again.")
-
-    elif choice == '4':
-        print("Thank you for using the ATM Machine. Goodbye!")
+                another_transaction = input("আরেকটা লেনদেন করবেন? (y/n): ")
+                if another_transaction.lower() != 'y':
+                    print("ATM ব্যবহার করার জন্য ধন্যবাদ। বিদায়!")
+                    break
         break
-
     else:
-        print("Invalid option selected. Please try again.")
+        attempts += 1
+        print(f"ভুল PIN। আর {3 - attempts} বার সুযোগ আছে।")
+
+if not authenticated:
+    print("আপনার কার্ড আটকে গেছে 🔒। অনুগ্রহ করে ব্যাংকের সাথে যোগাযোগ করুন।")
