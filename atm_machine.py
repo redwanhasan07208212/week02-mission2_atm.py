@@ -39,7 +39,8 @@ while attempts < 3:
         break
     else:
         attempts += 1
-        print(f"ভুল PIN। আর {3 - attempts} বার সুযোগ আছে।")
+        if attempts < 3:
+            print(f"ভুল PIN! {3 - attempts} প্রচেষ্টা বাকি আছে।")
 
 if not authenticated:
     print("আপনার কার্ড আটকে গেছে 🔒। অনুগ্রহ করে ব্যাংকের সাথে যোগাযোগ করুন।")
